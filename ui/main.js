@@ -23,6 +23,7 @@
   const FEED_SCROLL_RESTORE_DELAYS = [0, 16, 48, 140, 320, 640];
 
   const isCaptureSuspended = window.MiaoClipCaptureState.isCaptureSuspended;
+  const findLoadedPendingEntryId = window.MiaoClipPendingEntry.findLoadedEntryId;
   const invoke = window.__TAURI__?.core?.invoke;
   const listen = window.__TAURI__?.event?.listen;
   const state = {
@@ -1489,6 +1490,8 @@
       ? `已恢复 ${state.entries.length} 条本地历史`
       : "复制内容后会自动出现在这里";
     renderFeed();
+    const pendingEntryId = findLoadedPendingEntryId(state.entries, state.pendingOpenEntryId);
+    if (pendingEntryId) focusCapturedEntry(pendingEntryId);
   }
 
   async function saveHistory() {

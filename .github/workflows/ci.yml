@@ -83,9 +83,10 @@ jobs:
       - name: Check frontend syntax
         run: |
           node --check ui/capture-state.js
+          node --check ui/pending-entry.js
           node --check ui/main.js
           node --check ui/toast.js
-          node --test tests/capture-state.test.cjs tests/splitter-style.test.cjs
+          node --test tests/capture-state.test.cjs tests/pending-entry.test.cjs tests/splitter-style.test.cjs
 
       - name: Check formatting
         run: cargo fmt --manifest-path src-tauri/Cargo.toml -- --check
