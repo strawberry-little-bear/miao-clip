@@ -35,9 +35,9 @@
 
 当前稳定测试版本为 **`v0.1.0`**，并已发布到 [GitHub Releases](https://github.com/strawberry-little-bear/miao-clip/releases/tag/v0.1.0)。
 
-- **CI：跨平台工作流通过**：2026-11-29 对提交 `23e39f1` 的 [验证运行](https://github.com/strawberry-little-bear/miao-clip/actions/runs/46270958697) 中，6 个检查与构建 job 全部成功。Ubuntu、Windows 和 macOS Apple Silicon 的前端语法、Rust 格式、Clippy 与测试检查均通过；macOS Apple Silicon、macOS Intel 和 Windows x64 安装包成功构建，并上传了 `MiaoClip-macos-arm64`、`MiaoClip-macos-x64` 和 `MiaoClip-windows-x64` 三个 Actions artifact。两种 macOS app bundle 的 ad-hoc 签名校验通过。此 CI 不包含 Linux 桌面打包；Linux 安装包仍以 [v0.1.0 发布构建](https://github.com/strawberry-little-bear/miao-clip/actions/runs/41500390990) 为依据。
+- **CI：跨平台工作流通过**：2026-11-29 对提交 `5774a01` 的 [验证运行](https://github.com/strawberry-little-bear/miao-clip/actions/runs/46281254984) 中，6 个检查与构建 job 全部成功。Ubuntu、Windows 和 macOS Apple Silicon 的前端语法、Rust 格式、Clippy 与测试检查均通过；macOS Apple Silicon、macOS Intel 和 Windows x64 安装包成功构建，并上传了 `MiaoClip-macos-arm64`、`MiaoClip-macos-x64` 和 `MiaoClip-windows-x64` 三个 Actions artifact。两种 macOS app bundle 的 ad-hoc 签名校验通过。此 CI 不包含 Linux 桌面打包；Linux 安装包仍以 [v0.1.0 发布构建](https://github.com/strawberry-little-bear/miao-clip/actions/runs/41500390990) 为依据。
 - **Release：通过**：[v0.1.0 发布构建](https://github.com/strawberry-little-bear/miao-clip/actions/runs/41500390990) 已成功生成 macOS、Windows 和 Linux（`.deb` / `.AppImage`）安装包。
-- **macOS Apple Silicon：CI 通过；核心设备验收已完成**：M5 Mac 隔离验收已验证文本自动捕获、标题提取、图片自动捕获与预览、图片再次复制、Finder 文件自动捕获、文件名展示与文件再次复制、暂停监听、隐私模式、敏感内容遮罩 / 查看 / 复制、来源应用识别，以及三栏拖动和重启后的布局持久化。桌面提示设置可以保存并生效；通知点击跳转和开机启动仍需要单独的系统级验收。来源应用测试使用了明确置于前台的 Finder，辅助工具没有前台激活时产生的来源名称不能作为产品行为依据。
+- **macOS Apple Silicon：构建通过；设备验收进行中**：此前的 M5 Mac 隔离验收已验证文本自动捕获、标题提取、图片自动捕获与预览、图片再次复制、Finder 文件自动捕获、文件名展示与文件再次复制、暂停监听、隐私模式、敏感内容遮罩 / 查看 / 复制、来源应用识别，以及三栏拖动和重启后的布局持久化。当前 macOS 26.5.1 上新构建出现了页面已加载但窗口白屏的待复现问题，系统更新后的复测尚未完成；通知点击跳转和开机启动也仍需要单独的系统级验收。来源应用测试使用了明确置于前台的 Finder，辅助工具没有前台激活时产生的来源名称不能作为产品行为依据。
 - **macOS Intel：构建已验证，设备验收待完成**：Intel 构建已在 CI 成功，仍需要 Intel Mac 实机补做完整剪贴板、通知和开机启动验收。
 - **Windows / Linux：构建已验证，设备验收待完成**：Windows 构建和 Linux 检查已通过 CI；通知、开机启动、WebView2 或桌面环境差异需要在对应真实设备上检查。
 
@@ -306,9 +306,9 @@ notifications.json  通知开关、位置和持续时间
 
 | 平台 | 当前状态 | 说明 |
 | --- | --- | --- |
-| macOS Apple Silicon | CI 通过；核心设备验收已完成 | 已验证文本、图片、文件、暂停监听、隐私模式、敏感内容遮罩 / 查看 / 复制、前台来源识别、三栏拖动和重启后的布局持久化；通知点击与开机启动仍待系统级实测 |
+| macOS Apple Silicon | 构建通过；设备验收进行中 | 已完成主要剪贴板能力验收；macOS 26.5.1 上新构建出现页面加载后白屏，系统更新后的复测、通知点击与开机启动仍待完成 |
 | macOS Intel | 构建已验证；真实设备验收待完成 | Actions 提供 Intel 安装包，需要补测剪贴板类型、通知交互和开机启动 |
-| Windows | GitHub Actions 检查与安装包构建已通过（[已验证运行](https://github.com/strawberry-little-bear/miao-clip/actions/runs/45573922567)）；真实设备验收待完成 | Release 提供 64 位 MSI 和 EXE；需要实测 WebView2、通知、开机启动及剪贴板行为 |
+| Windows | GitHub Actions 检查与安装包构建已通过（[已验证运行](https://github.com/strawberry-little-bear/miao-clip/actions/runs/46281254984)）；真实设备验收待完成 | Release 提供 64 位 MSI 和 EXE；需要实测 WebView2、通知、开机启动及剪贴板行为 |
 | Linux | GitHub Actions 检查通过；v0.1.0 x64 安装包构建已通过；真实设备验收待完成 | Release 提供 `.deb` 和 `.AppImage`；来源应用识别依赖桌面环境，优先使用 `xdotool`，不同桌面环境仍需实测 |
 
 安装后如果剪贴板没有自动进入历史，先进入 **设置 → 平台能力诊断**：
